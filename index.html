@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stacked Leaders — Executive Search for Venture-Backed Startups</title>
+<meta name="description" content="Stacked Leaders places CTOs, VPs of Engineering, and senior technical and product leaders at venture-backed startups from Series A through E.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0a0a0a;
+  --near-black: #111111;
+  --dark: #1c1c1c;
+  --mid: #6b6b6b;
+  --light: #a8a8a8;
+  --border: #e8e8e8;
+  --border-dark: #2a2a2a;
+  --bg: #ffffff;
+  --bg-soft: #f9f9f9;
+  --accent: #c8a96e;
+  --accent-dark: #a88a50;
+  --text: #1c1c1c;
+  --radius: 4px;
+  --transition: 0.25s ease;
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', -apple-system, sans-serif; color: var(--text); background: var(--bg); overflow-x: hidden; }
+h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-height: 1.15; }
+a { text-decoration: none; color: inherit; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; }
+.d4 { transition-delay: 0.4s; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+nav.scrolled { border-bottom-color: var(--border); }
+.nav-wrap {
+  max-width: 1100px; margin: 0 auto; padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Instrument Serif', serif; font-size: 1.1rem;
+  letter-spacing: 0.01em; color: var(--black);
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--mid);
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--black); }
+.nav-btn {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--black);
+  border: 1px solid var(--black); padding: 9px 22px;
+  border-radius: var(--radius); transition: all var(--transition);
+}
+.nav-btn:hover { background: var(--black); color: var(--bg); }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 20px; height: 1.5px; background: var(--black); transition: var(--transition); }
+
+/* ── HERO ── */
+.hero {
+  padding: 160px 0 120px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+.hero-left {}
+.hero-eyebrow {
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 28px; display: block;
+}
+.hero h1 { font-size: clamp(2.8rem, 4.5vw, 4rem); color: var(--black); margin-bottom: 32px; }
+.hero h1 em { font-style: italic; color: var(--mid); }
+.hero-sub {
+  font-size: 1rem; color: var(--mid); line-height: 1.8;
+  max-width: 440px; margin-bottom: 44px; font-weight: 300;
+}
+.hero-actions { display: flex; gap: 16px; align-items: center; }
+.btn-primary {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; background: var(--black); color: var(--bg);
+  padding: 13px 28px; border-radius: var(--radius);
+  transition: all var(--transition);
+}
+.btn-primary:hover { background: var(--dark); transform: translateY(-1px); }
+.btn-ghost {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--mid);
+  transition: color var(--transition);
+}
+.btn-ghost:hover { color: var(--black); }
+
+.hero-right { padding-bottom: 8px; }
+.hero-stats { display: flex; flex-direction: column; gap: 0; }
+.hero-stat {
+  padding: 28px 0; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.hero-stat:last-child { border-bottom: 1px solid var(--border); }
+.stat-num {
+  font-family: 'Instrument Serif', serif; font-size: 2.4rem;
+  color: var(--black); line-height: 1;
+}
+.stat-label {
+  font-size: 0.8rem; color: var(--mid); letter-spacing: 0.02em;
+  max-width: 180px; text-align: right; line-height: 1.5;
+}
+
+/* ── MARQUEE ── */
+.marquee-bar {
+  background: var(--black); padding: 14px 0; overflow: hidden;
+}
+.marquee-track {
+  display: flex; gap: 48px; white-space: nowrap;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.marquee-item {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+.marquee-item span { color: var(--accent); margin: 0 24px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── APPROACH ── */
+.approach { padding: 120px 0; border-bottom: 1px solid var(--border); }
+.approach-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; align-items: start; }
+.approach-label {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+}
+.approach-left h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--black); }
+.approach-right {}
+.approach-intro {
+  font-size: 1.05rem; color: var(--text); line-height: 1.8;
+  margin-bottom: 48px; font-weight: 300;
+}
+.approach-points { display: flex; flex-direction: column; gap: 0; }
+.approach-point {
+  display: grid; grid-template-columns: 48px 1fr;
+  gap: 24px; padding: 28px 0; border-top: 1px solid var(--border);
+  align-items: start;
+}
+.approach-point:last-child { border-bottom: 1px solid var(--border); }
+.point-num { font-size: 0.72rem; font-weight: 500; color: var(--light); padding-top: 4px; }
+.point-body h3 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--black); margin-bottom: 8px; }
+.point-body p { font-size: 0.875rem; color: var(--mid); line-height: 1.7; }
+
+/* ── PRACTICES ── */
+.practices { padding: 120px 0; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.practices-header { max-width: 560px; margin-bottom: 72px; }
+.practices-header h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--black); margin-bottom: 16px; }
+.practices-header p { font-size: 0.95rem; color: var(--mid); line-height: 1.8; font-weight: 300; }
+.practices-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+.practice-card {
+  background: var(--bg-soft); padding: 40px 36px;
+  transition: background var(--transition);
+}
+.practice-card:hover { background: var(--bg); }
+.practice-stage {
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+}
+.practice-card h3 {
+  font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600;
+  color: var(--black); margin-bottom: 12px;
+}
+.practice-card p { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+.practice-roles { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.role-tag {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--mid); border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 2px;
+  background: var(--bg);
+}
+
+/* ── HOW IT WORKS ── */
+.how { padding: 120px 0; border-bottom: 1px solid var(--border); }
+.how-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; align-items: start; }
+.how-left h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--black); }
+.how-steps { display: flex; flex-direction: column; gap: 0; }
+.how-step {
+  display: grid; grid-template-columns: 48px 1fr;
+  gap: 24px; padding: 32px 0; border-top: 1px solid var(--border);
+}
+.how-step:last-child { border-bottom: 1px solid var(--border); }
+.step-num {
+  font-family: 'Instrument Serif', serif; font-size: 1.4rem;
+  color: var(--border); line-height: 1; padding-top: 2px;
+}
+.step-body h3 { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--black); margin-bottom: 8px; }
+.step-body p { font-size: 0.875rem; color: var(--mid); line-height: 1.7; }
+
+/* ── CLIENTS ── */
+.clients { padding: 120px 0; background: var(--black); border-bottom: 1px solid var(--border-dark); }
+.clients-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 100px; align-items: start; }
+.clients-label {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+}
+.clients-left h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: white; }
+.clients-right p { font-size: 1rem; color: rgba(255,255,255,0.5); line-height: 1.8; font-weight: 300; margin-bottom: 40px; }
+.client-facts { display: flex; flex-direction: column; gap: 0; }
+.client-fact {
+  padding: 24px 0; border-top: 1px solid var(--border-dark);
+  display: flex; gap: 24px; align-items: baseline;
+}
+.client-fact:last-child { border-bottom: 1px solid var(--border-dark); }
+.fact-mark { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 6px; }
+.fact-text { font-size: 0.875rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.fact-text strong { color: white; font-weight: 500; }
+
+/* ── CTA ── */
+.cta-section { padding: 140px 0; border-bottom: 1px solid var(--border); }
+.cta-inner { max-width: 680px; }
+.cta-inner h2 { font-size: clamp(2.2rem, 3.5vw, 3.2rem); color: var(--black); margin-bottom: 24px; }
+.cta-inner p { font-size: 1rem; color: var(--mid); line-height: 1.8; font-weight: 300; margin-bottom: 44px; }
+.cta-actions { display: flex; gap: 16px; align-items: center; }
+
+/* ── CONTACT ── */
+.contact { padding: 120px 0; background: var(--bg-soft); }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.contact-left h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); color: var(--black); margin-bottom: 20px; }
+.contact-left p { font-size: 0.95rem; color: var(--mid); line-height: 1.8; font-weight: 300; margin-bottom: 40px; }
+.contact-details { display: flex; flex-direction: column; gap: 0; }
+.contact-row {
+  padding: 16px 0; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.contact-row:last-child { border-bottom: 1px solid var(--border); }
+.contact-row-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--light); }
+.contact-row-val { font-size: 0.875rem; color: var(--text); }
+.contact-form { background: var(--bg); border: 1px solid var(--border); padding: 48px; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); margin-bottom: 8px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+  font-family: 'Inter', sans-serif; font-size: 0.875rem; color: var(--text);
+  background: var(--bg); outline: none; transition: border-color var(--transition);
+  border-radius: var(--radius); -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--black); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  width: 100%; padding: 14px; border: none; cursor: pointer;
+  background: var(--black); color: var(--bg);
+  font-family: 'Inter', sans-serif; font-size: 0.8rem;
+  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  border-radius: var(--radius); transition: background var(--transition);
+}
+.form-submit:hover { background: var(--dark); }
+
+/* ── FOOTER ── */
+footer { background: var(--black); padding: 48px 0; }
+.footer-wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-logo { font-family: 'Instrument Serif', serif; font-size: 1rem; color: white; }
+.footer-links { display: flex; gap: 28px; list-style: none; }
+.footer-links a { font-size: 0.75rem; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; text-transform: uppercase; transition: color var(--transition); }
+.footer-links a:hover { color: rgba(255,255,255,0.7); }
+.footer-copy { width: 100%; font-size: 0.72rem; color: rgba(255,255,255,0.2); margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-btn { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 100%; left: 0; right: 0; background: white;
+    padding: 24px 40px; border-bottom: 1px solid var(--border);
+    gap: 20px;
+  }
+  .hero-inner { grid-template-columns: 1fr; gap: 60px; }
+  .hero { padding: 120px 0 80px; }
+  .approach-inner, .how-inner, .clients-inner, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+  .practices-grid { grid-template-columns: 1fr 1fr; }
+  .footer-wrap { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 24px; }
+  .nav-wrap { padding: 0 24px; }
+  .hero h1 { font-size: 2.4rem; }
+  .practices-grid { grid-template-columns: 1fr; }
+  .contact-form { padding: 28px; }
+  .form-row-2 { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .cta-actions { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="nav">
+  <div class="nav-wrap">
+    <a href="#" class="nav-logo">Stacked Leaders</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#practices">Practices</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Start a Search</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <span class="hero-eyebrow reveal">Executive Search · Series A through E</span>
+        <h1 class="reveal d1">Leadership that<br>compounds <em>over time.</em></h1>
+        <p class="hero-sub reveal d2">Stacked Leaders places CTOs, VPs of Engineering, and senior technical and product leaders at venture-backed startups. The right hire at the right moment changes the trajectory of a company.</p>
+        <div class="hero-actions reveal d3">
+          <a href="#contact" class="btn-primary">Start a Search</a>
+          <a href="#approach" class="btn-ghost">How we work</a>
+        </div>
+      </div>
+      <div class="hero-right reveal d2">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="stat-num">Series A–E</div>
+            <div class="stat-label">Stage range we serve</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num">90 days</div>
+            <div class="stat-label">Average time to placed offer</div>
+          </div>
+          <div class="hero-stat">
+            <div class="stat-num">Technical</div>
+            <div class="stat-label">Leadership focus — Eng, Product, and GTM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">CTO<span>/</span></span>
+    <span class="marquee-item">VP Engineering<span>/</span></span>
+    <span class="marquee-item">Head of Product<span>/</span></span>
+    <span class="marquee-item">VP Product<span>/</span></span>
+    <span class="marquee-item">Chief Product Officer<span>/</span></span>
+    <span class="marquee-item">Head of Engineering<span>/</span></span>
+    <span class="marquee-item">VP Revenue<span>/</span></span>
+    <span class="marquee-item">Chief of Staff<span>/</span></span>
+    <span class="marquee-item">CTO<span>/</span></span>
+    <span class="marquee-item">VP Engineering<span>/</span></span>
+    <span class="marquee-item">Head of Product<span>/</span></span>
+    <span class="marquee-item">VP Product<span>/</span></span>
+    <span class="marquee-item">Chief Product Officer<span>/</span></span>
+    <span class="marquee-item">Head of Engineering<span>/</span></span>
+    <span class="marquee-item">VP Revenue<span>/</span></span>
+    <span class="marquee-item">Chief of Staff<span>/</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">CTO<span>/</span></span>
+    <span class="marquee-item">VP Engineering<span>/</span></span>
+    <span class="marquee-item">Head of Product<span>/</span></span>
+    <span class="marquee-item">VP Product<span>/</span></span>
+    <span class="marquee-item">Chief Product Officer<span>/</span></span>
+    <span class="marquee-item">Head of Engineering<span>/</span></span>
+    <span class="marquee-item">VP Revenue<span>/</span></span>
+    <span class="marquee-item">Chief of Staff<span>/</span></span>
+    <span class="marquee-item">CTO<span>/</span></span>
+    <span class="marquee-item">VP Engineering<span>/</span></span>
+    <span class="marquee-item">Head of Product<span>/</span></span>
+    <span class="marquee-item">VP Product<span>/</span></span>
+    <span class="marquee-item">Chief Product Officer<span>/</span></span>
+    <span class="marquee-item">Head of Engineering<span>/</span></span>
+    <span class="marquee-item">VP Revenue<span>/</span></span>
+    <span class="marquee-item">Chief of Staff<span>/</span></span>
+  </div>
+</div>
+
+<!-- Approach -->
+<section class="approach" id="approach">
+  <div class="container">
+    <div class="approach-inner">
+      <div class="approach-left">
+        <div class="approach-label reveal">Our Approach</div>
+        <h2 class="reveal d1">Search done<br>differently.</h2>
+      </div>
+      <div class="approach-right">
+        <p class="approach-intro reveal">Most executive search firms optimize for speed. We optimize for fit. Leadership hires at growth-stage startups carry enormous leverage — and enormous risk. We treat them that way.</p>
+        <div class="approach-points">
+          <div class="approach-point reveal">
+            <div class="point-num">01</div>
+            <div class="point-body">
+              <h3>Deep intake, not a job description</h3>
+              <p>We spend real time with founders before we source a single candidate. What does great look like at 12 months? Who has failed in this role and why? What can't you teach? That context shapes everything downstream.</p>
+            </div>
+          </div>
+          <div class="approach-point reveal d1">
+            <div class="point-num">02</div>
+            <div class="point-body">
+              <h3>Targeted search, not a database blast</h3>
+              <p>We build a target list specific to your company, stage, and problem. Relevant experience at relevant scale. Leaders who have done the thing you need done — not a version of it three sizes larger.</p>
+            </div>
+          </div>
+          <div class="approach-point reveal d2">
+            <div class="point-num">03</div>
+            <div class="point-body">
+              <h3>Candid counsel on both sides</h3>
+              <p>We tell founders when a candidate isn't right, even when the founder wants them to be. We tell candidates when the role isn't what they think it is. Honest search produces durable placements.</p>
+            </div>
+          </div>
+          <div class="approach-point reveal d3">
+            <div class="point-num">04</div>
+            <div class="point-body">
+              <h3>Built from the startup ecosystem</h3>
+              <p>Stacked Leaders is an extension of StackedSP — a recruiting firm that has worked exclusively with venture-backed startups. The network, the context, and the relationships are already there.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Practices -->
+<section class="practices" id="practices">
+  <div class="container">
+    <div class="practices-header">
+      <div class="approach-label reveal">Practice Areas</div>
+      <h2 class="reveal d1">The roles that define<br>a company's next chapter.</h2>
+      <p class="reveal d2">We focus on the leadership layer that sits between the founding team and the broader organization — the operators who build the functions that scale.</p>
+    </div>
+    <div class="practices-grid">
+      <div class="practice-card reveal">
+        <div class="practice-stage">Series A – C</div>
+        <h3>Engineering Leadership</h3>
+        <p>From the first engineering leader who defines the culture to the VP who scales it through hypergrowth. Technical credibility paired with organizational range.</p>
+        <div class="practice-roles">
+          <span class="role-tag">CTO</span>
+          <span class="role-tag">VP Engineering</span>
+          <span class="role-tag">Head of Engineering</span>
+          <span class="role-tag">Director of Engineering</span>
+        </div>
+      </div>
+      <div class="practice-card reveal d1">
+        <div class="practice-stage">Series B – D</div>
+        <h3>Product Leadership</h3>
+        <p>Product leaders who can work with founders, earn the trust of engineers, and make the hard prioritization calls at speed. Rare — and worth searching for properly.</p>
+        <div class="practice-roles">
+          <span class="role-tag">CPO</span>
+          <span class="role-tag">VP Product</span>
+          <span class="role-tag">Head of Product</span>
+          <span class="role-tag">Director of Product</span>
+        </div>
+      </div>
+      <div class="practice-card reveal d2">
+        <div class="practice-stage">Series B – E</div>
+        <h3>Business Leadership</h3>
+        <p>Revenue, operations, and GTM leaders who understand how technical companies grow — and who can partner with a founder without requiring one to manage them.</p>
+        <div class="practice-roles">
+          <span class="role-tag">VP Revenue</span>
+          <span class="role-tag">VP Sales</span>
+          <span class="role-tag">Chief of Staff</span>
+          <span class="role-tag">COO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how" id="process">
+  <div class="container">
+    <div class="how-inner">
+      <div class="how-left">
+        <div class="approach-label reveal">Process</div>
+        <h2 class="reveal d1">What a search<br>looks like.</h2>
+      </div>
+      <div class="how-steps">
+        <div class="how-step reveal">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Intake</h3>
+            <p>A structured conversation with the founding team. We map the role, the company context, the failure modes, and the non-negotiables. This is the work most firms skip.</p>
+          </div>
+        </div>
+        <div class="how-step reveal d1">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Target List</h3>
+            <p>We build a bespoke list of 30–50 candidates with relevant experience at relevant scale. Shared with you before we reach out — no surprises.</p>
+          </div>
+        </div>
+        <div class="how-step reveal d2">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Sourcing and Qualification</h3>
+            <p>Direct, specific outreach to passive candidates. We do not blast templates. Every conversation is informed by your company context. We screen and present only those who clear the bar.</p>
+          </div>
+        </div>
+        <div class="how-step reveal d3">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Interview Support</h3>
+            <p>Structured feedback loops, debrief facilitation, and candidate management throughout the process. We keep searches moving.</p>
+          </div>
+        </div>
+        <div class="how-step reveal d4">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Offer and Close</h3>
+            <p>We advise on positioning, comp, and timing. Our job isn't done until the candidate has started and is set up to succeed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Clients -->
+<section class="clients">
+  <div class="container">
+    <div class="clients-inner">
+      <div class="clients-left">
+        <div class="clients-label reveal">Who We Work With</div>
+        <h2 class="reveal d1">Built for venture-backed startups.</h2>
+      </div>
+      <div class="clients-right reveal d1">
+        <p>Stacked Leaders works exclusively with venture-backed companies — from the first institutional round through late-stage growth. We understand how these companies operate, what founders need, and what great leadership looks like at each stage of the journey.</p>
+        <div class="client-facts">
+          <div class="client-fact">
+            <div class="fact-mark"></div>
+            <div class="fact-text"><strong>Seed through Series E.</strong> We adapt our approach to match company stage — the search for a first VP Eng looks nothing like the search for a CTO at Series D.</div>
+          </div>
+          <div class="client-fact">
+            <div class="fact-mark"></div>
+            <div class="fact-text"><strong>Backed by top-tier VCs.</strong> Our client base is primarily companies backed by institutional venture funds in SF, NYC, and Canada.</div>
+          </div>
+          <div class="client-fact">
+            <div class="fact-mark"></div>
+            <div class="fact-text"><strong>Technical companies.</strong> SaaS, AI, infrastructure, fintech, marketplace, dev tools. We understand the work these companies do and what their leaders need to know.</div>
+          </div>
+          <div class="client-fact">
+            <div class="fact-mark"></div>
+            <div class="fact-text"><strong>Founders who move fast.</strong> We operate at startup speed. Searches are actively managed — not filed and forgotten.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="approach-label reveal">Get Started</div>
+      <h2 class="reveal d1">Ready to find your next leader?</h2>
+      <p class="reveal d2">Tell us about the role and where you are in the process. We'll respond within one business day.</p>
+      <div class="cta-actions reveal d3">
+        <a href="#contact" class="btn-primary">Start a Search</a>
+        <a href="mailto:hello@stackedleaders.com" class="btn-ghost">hello@stackedleaders.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="approach-label reveal">Contact</div>
+        <h2 class="reveal d1">Let's talk.</h2>
+        <p class="reveal d2">Whether you're starting a search, exploring options, or want to understand how we work — we're happy to have the conversation.</p>
+        <div class="contact-details reveal d3">
+          <div class="contact-row">
+            <span class="contact-row-label">Email</span>
+            <span class="contact-row-val">hello@stackedleaders.com</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Location</span>
+            <span class="contact-row-val">Toronto · San Francisco · New York</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Parent Company</span>
+            <span class="contact-row-val">StackedSP</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal d1">
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Jane" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" placeholder="Your company" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="jane@company.com" required>
+          </div>
+          <div class="form-group">
+            <label>Role you're hiring for</label>
+            <select>
+              <option value="">Select a role...</option>
+              <option>CTO</option>
+              <option>VP Engineering</option>
+              <option>Head of Engineering</option>
+              <option>CPO / VP Product</option>
+              <option>Head of Product</option>
+              <option>VP Revenue / VP Sales</option>
+              <option>COO / Chief of Staff</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Funding Stage</label>
+            <select>
+              <option value="">Select stage...</option>
+              <option>Seed</option>
+              <option>Series A</option>
+              <option>Series B</option>
+              <option>Series C</option>
+              <option>Series D+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell us about the role</label>
+            <textarea placeholder="Context about the company, what you're looking for, and where you are in the process..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-wrap">
+      <div class="footer-logo">Stacked Leaders</div>
+      <ul class="footer-links">
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#practices">Practices</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-copy">© 2026 Stacked Leaders. An executive search practice by StackedSP. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(l => l.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// Form
+function handleSubmit(e) {
+  e.preventDefault();
+  e.target.querySelector('.form-submit').textContent = 'Sent.';
+  setTimeout(() => { e.target.reset(); e.target.querySelector('.form-submit').textContent = 'Send'; }, 3000);
+}
+</script>
+</body>
+</html>
